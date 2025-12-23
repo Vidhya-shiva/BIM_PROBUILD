@@ -1,8 +1,10 @@
+// server.js
 import express from "express";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import serviceRoutes from "./routes/serviceRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js";
+import contactRoutes from "./routes/contactRoutes.js"; // Add this
 import path from "path";
 import cors from "cors";
 import fs from "fs";
@@ -29,6 +31,7 @@ app.use("/uploads", express.static(path.join("./uploads")));
 // Routes
 app.use("/api/services", serviceRoutes);
 app.use("/api/projects", projectRoutes);
+app.use("/api/contact", contactRoutes); // Add this
 
 // ============ EMAIL ROUTE ============
 app.post('/api/send-email', async (req, res) => {
