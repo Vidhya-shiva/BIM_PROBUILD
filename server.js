@@ -58,7 +58,7 @@ app.post('/api/send-email', async (req, res) => {
     // Email options - FROM and TO same email
     const mailOptions = {
       from: process.env.EMAIL_USER,
-      to: process.env.EMAIL_USER,
+      to: "bimprobuild@gmail.com",
       replyTo: email,
       subject: `New Quote Request from ${firstName} ${lastName}`,
       html: `
